@@ -1,0 +1,54 @@
+<div class="products-container">
+  <header class="header">
+    <h1>Products</h1>
+    <button (click)="logout()" class="logout-btn">Logout</button>
+  </header>
+
+  <div class="filters">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (keyup.enter)="onSearch()"
+        placeholder="Search products..."
+      >
+      <button (click)="onSearch()">Search</button>
+    </div>
+<select #categorySelect [(ngModel)]="selectedCategory" (change)="onCategoryChange(categorySelect.value)">
+  <option value="">All Categories</option>
+  <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+</select>
+
+
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+
+  <div class="products-grid">
+    <div *ngFor="let product of products" class="product-card">
+      <img [src]="product.imageUrl || 'assets/no-image.png'" [alt]="product.name">
+      
+      <div class="product-info">
+        <span class="category">{{ product.category }}</span>
+        <h3>{{ product.name }}</h3>
+        <p class="code">{{ product.productCode }}</p>
+        
+        <div class="price-section">
+          <span class="original-price" *ngIf="product.discountRate > 0">
+            ${{ product.price }}
+          </span>
+          <span class="final-price">${{ getFinalPrice(product) | number:'1.2-2' }}</span>
+          <span class="discount" *ngIf="product.discountRate > 0">
+            -{{ product.discountRate }}%
+          </span>
+        </div>
+
+        <p class="min-qty">Min Qty: {{ product.minimumQuantity }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && products.length === 0" class="no-products">
+    No products found
+  </div>
+</div>
