@@ -16,6 +16,12 @@ interface AuthResponse {
   refreshToken: string;
   user: any;
 }
+  interface RegisterRequest {
+  userName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -68,4 +74,17 @@ export class AuthService {
   hasToken(): boolean {
     return !!this.getToken();
   }
+
+register(data: RegisterRequest): Observable<AuthResponse> {
+  return this.http.post<AuthResponse>(`${this.apiUrl}/register`, data).pipe(
+    tap(response => {
+      if (response.success) {
+        localStorage.setItem('accessToken', response.accessToken);
+        localStorage.setItem('refreshToken', response.refreshToken);
+        localStorage.setItem('user', JSON.stringify(response.user));
+        this.isAuthenticatedSubject.next(true);
+      }
+    })
+  );
+}
 }

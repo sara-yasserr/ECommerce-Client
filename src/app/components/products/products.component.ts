@@ -19,7 +19,7 @@ interface Product {
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [FormsModule, CommonModule, BrowserModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './products.component.html',
   styleUrls: ['./products.component.css']
 })

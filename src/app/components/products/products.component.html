@@ -1,3 +1,5 @@
+
+
 <div class="products-container">
   <header class="header">
     <h1>Products</h1>
@@ -14,12 +16,11 @@
       >
       <button (click)="onSearch()">Search</button>
     </div>
-<select #categorySelect [(ngModel)]="selectedCategory" (change)="onCategoryChange(categorySelect.value)">
+
+ <select #categorySelect [(ngModel)]="selectedCategory" (change)="onCategoryChange(categorySelect.value)">
   <option value="">All Categories</option>
   <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
 </select>
-
-
   </div>
 
   <div *ngIf="loading" class="loading">Loading...</div>

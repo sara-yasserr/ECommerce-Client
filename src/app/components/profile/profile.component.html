@@ -1,0 +1,31 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <h2>My Profile</h2>
+
+    <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <div *ngIf="loading" class="loading">Loading...</div>
+
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" *ngIf="!loading && user">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" formControlName="userName">
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email">
+      </div>
+
+      <div class="info">
+        <p><strong>Last Login:</strong> {{ user.lastLoginTime ? (user.lastLoginTime | date:'medium') : 'Never' }}</p>
+        <p><strong>Account Created:</strong> {{ user.createdAt | date:'short' }}</p>
+      </div>
+
+      <button type="submit" [disabled]="loading || profileForm.invalid">
+        Update Profile
+      </button>
+    </form>
+  </div>
+</div>
